@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "prepared_at": "2026-12-12T21:39:34Z",
+  "line": {
+    "repo": "nsiccha/PNGFiles.jl",
+    "ref": "dogfood",
+    "sha": "8598c27819069d39494ac6f4c5b3858e6f6ecf8e"
+  },
+  "upstream": {
+    "repo": "JuliaIO/PNGFiles.jl",
+    "ref": "master",
+    "sha": "912fccf374fca06dbb96fe643ba01710cf808d18"
+  },
+  "problems": [
+    {
+      "id": "cenum-1",
+      "title": "PNGFiles with CEnum 1",
+      "summary": "The CEnum bound in PNGFiles 0.4.5 excludes environments that require CEnum 1. The change retains the earlier supported versions.",
+      "role": "fix",
+      "upstream_refs": [],
+      "draft": {
+        "title": "Allow CEnum 1",
+        "body": "CEnum 1.0.0 was registered in General on 14 October 2026. PNGFiles 0.4.5 declares\n\n```toml\n[compat]\nCEnum = \"0.2, 0.3, 0.4, 0.5\"\n```\n\nso every environment that contains PNGFiles is held at CEnum 0.5.\n\n### Request\n\nWiden the bound to `CEnum = \"0.2, 0.3, 0.4, 0.5, 1\"` and tag a release.\n\n### What CEnum 1 changes\n\nThe release lists four breaking changes: Julia 1.6 or later is required; arithmetic and bitwise operators that mix a `@cenum` value with an integer follow Julia's integer promotion rules, and shifts keep the type of the left operand; `hash(x)` equals `hash(Integer(x))`; and a value without a name prints as `T(value)`.\n\nPNGFiles loads CEnum in `src/PNGFiles.jl`; the current sources contain no `@cenum` definition of their own.\n\n### What was checked\n\n- With only the compat bound changed ([commit](https://github.com/nsiccha/PNGFiles.jl/commit/8598c27819069d39494ac6f4c5b3858e6f6ecf8e)), PNGFiles 0.4.5 precompiles with `Pkg.precompile(strict = true)` and loads with CEnum 1.0.0 on Julia 1.10.12, Linux x86_64.\n- Not checked: the package's own test suite with CEnum 1, and whether any code relies on the old operator behaviour. CI on a pull request would settle the first.\n\nThe one-line change is the commit linked above, if a pull request is welcome.\n",
+        "prepared_at": "2026-12-12T21:13:22Z"
+      },
+      "fix": {
+        "originals": [
+          "8598c27819069d39494ac6f4c5b3858e6f6ecf8e"
+        ],
+        "commits": []
+      },
+      "depends_on": [],
+      "requires": [],
+      "validation": [
+        {
+          "base": "8598c27819069d39494ac6f4c5b3858e6f6ecf8e",
+          "tests": [
+            "Pkg.precompile with strict=true",
+            "Load PNGFiles",
+            "Compare package tree with Manifest"
+          ],
+          "result": "passed",
+          "detail": "PNGFiles 0.4.5 loaded from the exact pinned tree on Linux x86_64. This check allows cache reuse. Tested with a patched Julia 1.10.12 build.",
+          "julia": "1.10.12"
+        },
+        {
+          "base": "8598c27819069d39494ac6f4c5b3858e6f6ecf8e",
+          "tests": [
+            "Pkg.precompile with strict=true",
+            "Load PNGFiles",
+            "Compare package tree with Manifest"
+          ],
+          "result": "passed",
+          "detail": "PNGFiles 0.4.5 loaded from the exact pinned tree on Linux x86_64. This check allows cache reuse. Repeated in the second graphics project. Tested with a patched Julia 1.10.12 build.",
+          "julia": "1.10.12"
+        }
+      ]
+    }
+  ]
+}
